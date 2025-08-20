@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Image Slider Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Image Slider</h1>
+
+    <main>
+        <section id="main-slider" class="card">
+            <!-- Carousel gets rendered here -->
+            <div id="carousel" class="carousel">
+                <button id="prevBtn" class="carousel-btn">&#10094;</button>
+                <div id="slideArea" class="slide-area">
+                    <!-- slide image will be injected -->
+                </div>
+                <button id="nextBtn" class="carousel-btn">&#10095;</button>
+            </div>
+            <div id="carousel-info" class="center small muted"></div>
+        </section>
+
+        <div class="center">
+            <button id="createSliderBtn" class="primary">Create New Slider</button>
+        </div>
+
+        <section id="manage-section" class="card">
+            <h2>Manage Sliders</h2>
+            <div id="slider-list"></div>
+        </section>
+    </main>
+
+    <!-- Create Slider Modal -->
+    <div id="createSliderModal" class="modal">
+        <div class="modal-content">
+            <h3>Create Slider</h3>
+            <form id="sliderForm" enctype="multipart/form-data">
+                <label>Slider Name</label>
+                <input type="text" name="slider_name" required>
+
+                <label>Number of Slides</label>
+                <select id="slideCount" name="slide_count">
+                    <option value="4" selected>4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select>
+
+                <div id="imageUploads"></div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="primary">Save Slider</button>
+                    <button type="button" id="closeModal">Cancel</button>
+                </div>
+                <div id="messageBox" class="muted"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="slider.js"></script>
+</body>
+</html>
